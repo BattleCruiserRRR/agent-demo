@@ -1,0 +1,25 @@
+apiVersion: agent.platform/v1alpha1
+kind: Agent
+metadata:
+  name: demo-agent
+  owner: 
+  description: Minimal demo agent for local CI/CD/GitOps platform.
+spec:
+  version: 0.1.0
+  image: ghcr.io//agent-demo
+  protocol: http
+  runtime:
+    port: 8000
+    healthPath: /health
+    invokePath: /invoke
+    metricsPath: /metrics
+  resources:
+    cpu: 250m
+    memory: 256Mi
+  capabilities:
+    - echo
+    - simple-reasoning-demo
+  tags:
+    - demo
+    - fastapi
+    - local-platform
